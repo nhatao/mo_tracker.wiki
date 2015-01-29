@@ -12,7 +12,7 @@ Welcome to the mo_tracker wiki!
         - FCInitに関するエラーが出た場合は、makeincludeを開いて以下のようにLDLIBS, GLDLIBSを編集  
 `LDLIBS =   -lX11 -lXi -lXinerama -lXft -ldl -lpthread -lm  -lXext -lsupc++ -lfontconfig -lXrender`  
 `GLDLIBS =   -lGLU -lGL -lX11 -lXi -lXinerama -lXft -ldl -lpthread -lm  -lXext  -lsupc++ -lfontconfig -lXrender -lfreetype`  
-        - 途中でエラーが出るが、lib/libfltk2.a, lib/libfltk2_gl.a lib/libfltk2_glut.a ができていればOK
+        - 途中でエラーが出るが、lib/libfltk2.a, lib/libfltk2_gl.a lib/libfltk2_glut.a がコンパイルできていればOK
         - 環境変数FLTKDIRにfltk-2.0ディレクトリの絶対パスを指定
 - catkin_make -DCMAKE_BUILD_TYPE=Release でmo_trackerをコンパイル
     - "-DCMAKE_BUILD_TYPE=Release"を付けないとパフォーマンスがでません
@@ -20,11 +20,16 @@ Welcome to the mo_tracker wiki!
 
 ### Windows
 - TBD
+    - Boostのコンパイル
+    - FLTKのコンパイル
+    - OpenCVのコンパイル
+    
 
 ## サンプル実行方法
 ### Ubuntu (ROS)
 - UTM-30LXを１台接続
-    - UTM-30LXは水平に設置し、移動しないでください。
+    - UTM-30LXのスキャン面が地上800-1000mmの高さになるように水平に設置してください。
+    - このサンプルのモードではUTM-30LXは移動させないでください。
 - roslaunch mo_tracker test_urg.launch
 - 内部GUIが起動する他、rvizで/tracker_marker(MarkerArray)を表示させると追跡されている歩行者の位置・速度ベクトル・軌跡が表示されます。
 
